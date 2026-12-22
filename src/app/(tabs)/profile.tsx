@@ -1,16 +1,23 @@
 // Profile — account card, personal impact, and sign-out.
 // Presented as a modal over both customer and admin flows.
 
-import React from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
+import * as Clipboard from 'expo-clipboard';
 
 import { Avatar } from '../../components/ui/Avatar';
 import { Badge } from '../../components/ui/Badge';
 import { Button } from '../../components/ui/Button';
 import { Card } from '../../components/ui/Card';
+import {
+  isDailySurplusAlertEnabled,
+  registerForPushNotificationsAsync,
+  scheduleTestAlert,
+  setDailySurplusAlert,
+} from '../../services/systemNotify';
 import { useAppStore } from '../../store/useAppStore';
 import { useAuthStore } from '../../store/useAuthStore';
 import { colors, type as typography } from '../../theme/tokens';
@@ -87,10 +94,13 @@ export default function ProfileScreen() {
           </View>
         </Card>
 
+        {/* Notifications */}
+        <NotificationsCard />
+
         {/* Session info */}
         <Card style={styles.infoCard}>
           <InfoRow icon="shield-checkmark-outline" label="Session" value="Demo (local only)" />
-          <InfoRow icon="phone-portrait-outline" label="App" value="FoodRescue · v1.0.0" />
+          <InfoRow icon="phone-portrait-outline" label="App" value="RescueBite · v1.0.0" />
           <InfoRow icon="leaf-outline" label="Mission" value="SDG 12 — Zero waste" />
         </Card>
 
@@ -103,6 +113,95 @@ export default function ProfileScreen() {
         />
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+// Push token + scheduled alerts (Module 6): retrieves the device's
+// ExponentPushToken on standalone builds, fires a 5s test alert, and
+// toggles a persisted daily 18:00 surplus reminder.
+function NotificationsCard() {
+  const [token, setToken] = useState<string | null>(null);
+  const [tokenBusy, setTokenBusy] = useState(false);
+  const [dailyEnabled, setDailyEnabled] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    void isDailySurplusAlertEnabled().then(setDailyEnabled);
+  }, []);
+
+  const getToken = async () => {
+    setTokenBusy(true);
+    try {
+      setToken(await registerForPushNotificationsAsync());
+    } finally {
+      setTokenBusy(false);
+    }
+  };
+
+  const copyToken = async () => {
+    if (!token) return;
+    await Clipboard.setStringAsync(token);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
+
+  const toggleDaily = async (next: boolean) => {
+    const applied = await setDailySurplusAlert(next);
+    setDailyEnabled(applied && next);
+  };
+
+  return (
+    <Card style={styles.infoCard}>
+      <Text style={styles.sectionTitle}>Notifications</Text>
+
+      <InfoRow
+        icon="key-outline"
+        label="Push token"
+        value={token ? `${token.slice(0, 24)}…` : 'Not generated'}
+      />
+      <View style={styles.notifButtons}>
+        <Button
+          label={tokenBusy ? 'Requesting…' : 'Get push token'}
+          icon="cloud-download-outline"
+          variant="tinted"
+          size="sm"
+          onPress={() => void getToken()}
+        />
+        {token ? (
+          <Button
+            label={copied ? 'Copied' : 'Copy'}
+            icon="copy-outline"
+            variant="ghost"
+            size="sm"
+            onPress={() => void copyToken()}
+          />
+        ) : null}
+      </View>
+
+      <View style={styles.notifRow}>
+        <View style={styles.notifRowText}>
+          <Text style={styles.infoLabel}>Daily surplus alert</Text>
+          <Text style={styles.notifHint}>Local push · every day at 18:00</Text>
+        </View>
+        <Switch
+          value={dailyEnabled}
+          onValueChange={(v) => void toggleDaily(v)}
+          trackColor={{ true: colors.accent }}
+        />
+      </View>
+
+      <Button
+        label="Send test alert (5s)"
+        icon="notifications-outline"
+        variant="tinted"
+        size="md"
+        onPress={() => void scheduleTestAlert()}
+        style={styles.testButton}
+      />
+      <Text style={styles.notifHint}>
+        Remote push needs the EAS build — Expo Go only shows local alerts.
+      </Text>
+    </Card>
   );
 }
 
@@ -130,6 +229,11 @@ const styles = StyleSheet.create({
   statValue: { fontSize: 22, fontWeight: '800', letterSpacing: -0.4, color: colors.label },
   statLabel: { fontSize: 11.5, color: colors.labelSecondary, marginTop: 3 },
   infoCard: { marginTop: 14, paddingVertical: 6 },
+  notifButtons: { flexDirection: 'row', gap: 8, paddingVertical: 10 },
+  notifRow: { flexDirection: 'row', alignItems: 'center', gap: 11, paddingVertical: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.separator },
+  notifRowText: { flex: 1 },
+  notifHint: { fontSize: 11.5, color: colors.labelTertiary, marginTop: 3 },
+  testButton: { marginTop: 12, alignSelf: 'flex-start' },
   infoRow: {
     flexDirection: 'row',
     alignItems: 'center',
