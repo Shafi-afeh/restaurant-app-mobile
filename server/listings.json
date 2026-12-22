@@ -1,0 +1,322 @@
+[
+  {
+    "id": "l1",
+    "image": "https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=800&auto=format&fit=crop",
+    "title": "Surplus Nasi Goreng — 40 pax",
+    "donorName": "Warung Bu Sari",
+    "donorType": "restaurant",
+    "category": "Cooked meals",
+    "servings": 40,
+    "location": {
+      "latitude": -6.2048000000000005,
+      "longitude": 106.8516
+    },
+    "address": "Jl. Sabang No. 12, Menteng",
+    "availableUntil": "2026-12-22T10:38:44.688Z",
+    "status": "available"
+  },
+  {
+    "id": "l2",
+    "image": "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=800&auto=format&fit=crop",
+    "title": "Day-old croissants x24",
+    "donorName": "Kafe Senja",
+    "donorType": "cafe",
+    "category": "Bakery",
+    "servings": 24,
+    "location": {
+      "latitude": -6.2148,
+      "longitude": 106.8566
+    },
+    "address": "Jl. Cikini Raya No. 4",
+    "availableUntil": "2026-12-22T12:38:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l3",
+    "image": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?q=80&w=800&auto=format&fit=crop",
+    "title": "Buffet surplus — hotel breakfast",
+    "donorName": "Hotel Cikini",
+    "donorType": "hotel",
+    "category": "Buffet",
+    "servings": 60,
+    "location": {
+      "latitude": -6.2198,
+      "longitude": 106.8426
+    },
+    "address": "Jl. Cikini No. 23",
+    "availableUntil": "2026-12-22T09:38:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l4",
+    "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=800&auto=format&fit=crop",
+    "title": "Excess rice & side dishes",
+    "donorName": "Dapur Rasa Nusantara",
+    "donorType": "restaurant",
+    "category": "Cooked meals",
+    "servings": 25,
+    "location": {
+      "latitude": -6.1998,
+      "longitude": 106.83160000000001
+    },
+    "address": "Jl. Matraman Raya Kav. 5",
+    "availableUntil": "2026-12-22T11:38:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l5",
+    "image": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?q=80&w=800&auto=format&fit=crop",
+    "title": "Unsold sandwiches x18",
+    "donorName": "Grill Box Senopati",
+    "donorType": "restaurant",
+    "category": "Bakery",
+    "servings": 18,
+    "location": {
+      "latitude": -6.2118,
+      "longitude": 106.86460000000001
+    },
+    "address": "Jl. Senopati No. 88",
+    "availableUntil": "2026-12-22T13:38:44.689Z",
+    "status": "claimed"
+  },
+  {
+    "id": "l6",
+    "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=800&auto=format&fit=crop",
+    "title": "Fresh veg crates — end of day",
+    "donorName": "Pasar Swalayan Berkah",
+    "donorType": "grocery",
+    "category": "Produce",
+    "servings": 30,
+    "location": {
+      "latitude": -6.1938,
+      "longitude": 106.8476
+    },
+    "address": "Jl. Diponegoro No. 30",
+    "availableUntil": "2026-12-22T15:38:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l7",
+    "image": "https://images.unsplash.com/photo-1563379926898-05f4575a45d8?q=80&w=800&auto=format&fit=crop",
+    "title": "Overproduced pasta trays",
+    "donorName": "Trattoria Senja",
+    "donorType": "restaurant",
+    "category": "Cooked meals",
+    "servings": 22,
+    "location": {
+      "latitude": -6.2268,
+      "longitude": 106.8536
+    },
+    "address": "Jl. Teuku Umar No. 15",
+    "availableUntil": "2026-12-22T10:08:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l8",
+    "image": "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop",
+    "title": "Day-old bread loaves x15",
+    "donorName": "Toko Roti Eropa",
+    "donorType": "grocery",
+    "category": "Bakery",
+    "servings": 15,
+    "location": {
+      "latitude": -6.2018,
+      "longitude": 106.8246
+    },
+    "address": "Jl. Gajah Mada No. 102",
+    "availableUntil": "2026-12-22T17:38:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l9",
+    "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800&auto=format&fit=crop",
+    "title": "Pizza slices — closing batch x16",
+    "donorName": "Pizzeria Sudirman",
+    "donorType": "restaurant",
+    "category": "Cooked meals",
+    "servings": 16,
+    "location": {
+      "latitude": -6.1968000000000005,
+      "longitude": 106.8546
+    },
+    "address": "Jl. Sudirman Kav. 21",
+    "availableUntil": "2026-12-22T09:08:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l10",
+    "image": "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?q=80&w=800&auto=format&fit=crop",
+    "title": "Sushi sets — end of day x10",
+    "donorName": "Sushi Menteng",
+    "donorType": "restaurant",
+    "category": "Cooked meals",
+    "servings": 10,
+    "location": {
+      "latitude": -6.2168,
+      "longitude": 106.84960000000001
+    },
+    "address": "Jl. HOS Cokroaminoto No. 7",
+    "availableUntil": "2026-12-22T08:50:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l11",
+    "image": "https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=800&auto=format&fit=crop",
+    "title": "Fried chicken pieces x20",
+    "donorName": "Ayam Kremes Barokah",
+    "donorType": "restaurant",
+    "category": "Cooked meals",
+    "servings": 20,
+    "location": {
+      "latitude": -6.2028,
+      "longitude": 106.83760000000001
+    },
+    "address": "Jl. Kramat Raya No. 45",
+    "availableUntil": "2026-12-22T09:50:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l12",
+    "image": "https://images.unsplash.com/photo-1551024601-bec78aea704b?q=80&w=800&auto=format&fit=crop",
+    "title": "Glazed donuts x12",
+    "donorName": "Donat Bahagia",
+    "donorType": "cafe",
+    "category": "Desserts",
+    "servings": 12,
+    "location": {
+      "latitude": -6.2228,
+      "longitude": 106.83460000000001
+    },
+    "address": "Jl. Salemba Raya No. 18",
+    "availableUntil": "2026-12-22T12:08:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l13",
+    "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800&auto=format&fit=crop",
+    "title": "Chocolate cake slices x8",
+    "donorName": "Kue Klasik Bakery",
+    "donorType": "cafe",
+    "category": "Desserts",
+    "servings": 8,
+    "location": {
+      "latitude": -6.1918,
+      "longitude": 106.8396
+    },
+    "address": "Jl. Proklamasi No. 33",
+    "availableUntil": "2026-12-22T13:08:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l14",
+    "image": "https://images.unsplash.com/photo-1505252585461-04db1eb84625?q=80&w=800&auto=format&fit=crop",
+    "title": "Fresh smoothies x9",
+    "donorName": "Juice Bar Kemang",
+    "donorType": "cafe",
+    "category": "Drinks",
+    "servings": 9,
+    "location": {
+      "latitude": -6.2108,
+      "longitude": 106.8276
+    },
+    "address": "Jl. Gondangdia Lama No. 9",
+    "availableUntil": "2026-12-22T10:26:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l15",
+    "image": "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?q=80&w=800&auto=format&fit=crop",
+    "title": "Ramen bowls — surplus x6",
+    "donorName": "Ramen Ichiban",
+    "donorType": "restaurant",
+    "category": "Cooked meals",
+    "servings": 6,
+    "location": {
+      "latitude": -6.1898,
+      "longitude": 106.85860000000001
+    },
+    "address": "Jl. Wahid Hasyim No. 61",
+    "availableUntil": "2026-12-22T09:26:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l16",
+    "image": "https://images.unsplash.com/photo-1610832958506-aa56368176cf?q=80&w=800&auto=format&fit=crop",
+    "title": "Fruit basket — ripe today",
+    "donorName": "Pasar Buah Segar",
+    "donorType": "grocery",
+    "category": "Produce",
+    "servings": 14,
+    "location": {
+      "latitude": -6.2288,
+      "longitude": 106.86160000000001
+    },
+    "address": "Jl. Kwitang No. 14",
+    "availableUntil": "2026-12-22T14:38:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l17",
+    "image": "https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=800&auto=format&fit=crop",
+    "title": "Brewed coffee batch x15 cups",
+    "donorName": "Kopi Pagi Hari",
+    "donorType": "cafe",
+    "category": "Drinks",
+    "servings": 15,
+    "location": {
+      "latitude": -6.2058,
+      "longitude": 106.8626
+    },
+    "address": "Jl. Kebon Sirih No. 28",
+    "availableUntil": "2026-12-22T08:38:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l18",
+    "image": "https://images.unsplash.com/photo-1541519227354-08fa5d50c44d?q=80&w=800&auto=format&fit=crop",
+    "title": "Avocado toast portions x11",
+    "donorName": "Green Bowl Cafe",
+    "donorType": "cafe",
+    "category": "Bakery",
+    "servings": 11,
+    "location": {
+      "latitude": -6.2188,
+      "longitude": 106.82860000000001
+    },
+    "address": "Jl. Imam Bonjol No. 40",
+    "availableUntil": "2026-12-22T11:02:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l19",
+    "image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?q=80&w=800&auto=format&fit=crop",
+    "title": "Pancake stacks x7",
+    "donorName": "Morning Stack",
+    "donorType": "cafe",
+    "category": "Desserts",
+    "servings": 7,
+    "location": {
+      "latitude": -6.1978,
+      "longitude": 106.8656
+    },
+    "address": "Jl. Agus Salim No. 3",
+    "availableUntil": "2026-12-22T09:38:44.689Z",
+    "status": "available"
+  },
+  {
+    "id": "l20",
+    "image": "https://images.unsplash.com/photo-1484723091739-30a097e8f929?q=80&w=800&auto=format&fit=crop",
+    "title": "French toast & berries x9",
+    "donorName": "Brunch House Menteng",
+    "donorType": "restaurant",
+    "category": "Desserts",
+    "servings": 9,
+    "location": {
+      "latitude": -6.2248,
+      "longitude": 106.84660000000001
+    },
+    "address": "Jl. Cik Ditiro No. 12",
+    "availableUntil": "2026-12-22T10:38:44.689Z",
+    "status": "available"
+  }
+]
