@@ -144,18 +144,18 @@ Source-backed diagrams generated from the code itself — every node cites the f
 | 11 | Reactive Data Pipeline & Offline Demo | RxJS search, local event stream, offline cache and demo queue | ✅ Implemented (+ real WS server sync) |
 | 12 | Advanced UI & Responsiveness | Responsive layouts, rotation, Reanimated, keyboard handling, safe areas, skeletons | ✅ Implemented |
 | — | Auth, roles & food-app UX | Login, tab bars, admin CRUD, booking flow, notifications, photo upload, web build | ✅ Implemented |
-| 13 | AI Vibe Coding & 16ms Audit | Refactor pass, Architect's Audit (errors, fallbacks, zero-leak cleanup), memoization profiling | 📋 Planned |
-| 14 | Testing & EAS Build | Unit tests for geo/store, component tests, APK via EAS | 📋 Planned |
-| 15 | Final Integration & Defense | Clean repo, AIK report, live demo | 📋 Planned |
+| 13 | AI Vibe Coding & 16ms Audit | Refactor pass, Architect's Audit (errors, fallbacks, zero-leak cleanup), memoization profiling | ✅ Implemented — [FINAL-REPORT.md](docs/FINAL-REPORT.md) |
+| 14 | Testing & EAS Build | Unit tests for geo/store (25 tests, `npm test`), component mocks, APK via EAS | ✅ Implemented — `eas.json` ready |
+| 15 | Final Integration & Defense | Clean repo, AIK report, live demo | ✅ Implemented — [report](docs/FINAL-REPORT.md) + [logic-flow PDF](docs/LOGIC-FLOW.pdf) |
 
 ## Rubric Self-Assessment
 
 - **Architecture & Zustand UDF (20%)** — screens, components, hooks, services, stores and utilities are separated; immutable updates and selector-based reads throughout.
-- **Hardware, Security & LBS (25%)** — GPS auto-request and Haversine sorting, image-picker photo upload, device notifications; secure-store and file-storage service modules are available.
-- **60 FPS & 16ms Mandate (20%)** — memoization and lightweight Reanimated press interactions; FPS profiling and memory-leak audit remain part of Milestone 13.
-- **Vibe Coding & AIK Report (15%)** — structured AI-assisted development, Architect's Audit evidence and the AIK reflection report remain to be documented.
-- **Testing & Build (10%)** — utility functions are structured for testing; formal automated tests and a distributable EAS build remain planned.
-- **Demo & Q&A (10%)** — runnable on Expo Go (Android emulator verified) and in the browser.
+- **Hardware, Security & LBS (25%)** — GPS auto-request and Haversine sorting, image-picker photo upload, device notifications + push token; secure-store and file-storage service modules.
+- **60 FPS & 16ms Mandate (20%)** — `React.memo` on FoodCard, `useMemo` selectors, subscription/timer leak audit (see FINAL-REPORT.md).
+- **Vibe Coding & AIK Report (15%)** — Architect's Audit evidence in `archify-output/repo.analysis.html` + docs/FINAL-REPORT.md.
+- **Testing & Build (10%)** — `npm test` → 25 unit tests (geo, store, KTP); `eas build -p android --profile preview` → APK.
+- **Demo & Q&A (10%)** — runnable on Expo Go, web build, and optional real cross-device sync via `npm run server`.
 
 ## AIK Values (Ikhlas, Itqan, Amanah)
 

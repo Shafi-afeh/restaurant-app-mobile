@@ -3,7 +3,7 @@
 // FREE badge + urgency pill + rating · servings · distance meta.
 // Two layouts: 'card' (image on top, for grids/carousels) and 'row' (image left).
 
-import React, { useState } from 'react';
+import React, { memo, useState } from 'react';
 import { Image, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { router } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -22,7 +22,7 @@ interface FoodCardProps {
   style?: StyleProp<ViewStyle>;
 }
 
-export function FoodCard({ listing, layout = 'card', selected = false, style }: FoodCardProps) {
+export const FoodCard = memo(function FoodCard({ listing, layout = 'card', selected = false, style }: FoodCardProps) {
   const art = artFor(listing.category);
   const left = timeLeftLabel(listing.availableUntil);
   const claimed = listing.status !== 'available';
@@ -125,7 +125,7 @@ export function FoodCard({ listing, layout = 'card', selected = false, style }: 
       </View>
     </PressableScale>
   );
-}
+});
 
 const ART_HEIGHT = 120;
 
