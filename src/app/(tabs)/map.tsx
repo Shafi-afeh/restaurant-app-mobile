@@ -15,7 +15,6 @@ import { MOCK_LISTINGS } from '../../data/listings';
 import { FoodCard } from '../../components/food/FoodCard';
 import { CategoryBar, type CategoryName } from '../../components/food/CategoryBar';
 import { ListingSkeleton } from '../../components/Skeleton';
-import { NetworkStatusBar } from '../../components/NetworkStatusBar';
 import { NotificationBell } from '../../components/NotificationBell';
 import { useLocationTracking } from '../../hooks/useLocationTracking';
 import { useResponsiveLayout } from '../../hooks/useResponsiveLayout';
@@ -71,7 +70,6 @@ export default function NearbyScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <NetworkStatusBar />
       <ScrollView
         style={styles.flex}
         contentContainerStyle={[styles.scroll, { paddingHorizontal: horizontalPadding }]}

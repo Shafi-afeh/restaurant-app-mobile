@@ -7,7 +7,6 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { FoodCard } from '../components/food/FoodCard';
 import { HorizontalScroll } from '../components/HorizontalScroll';
-import { NetworkStatusBar } from '../components/NetworkStatusBar';
 import { SearchResultsSkeleton } from '../components/Skeleton';
 import { useResponsiveLayout } from '../hooks/useResponsiveLayout';
 import { createSearchPipeline, DEFAULT_SEARCH_CRITERIA, type ReactiveSearchPipeline } from '../services/searchPipeline';
@@ -84,7 +83,6 @@ export default function SearchScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea} edges={['bottom']}>
-      <NetworkStatusBar />
       <KeyboardAvoidingView style={styles.container} behavior={Platform.OS === 'ios' ? 'padding' : 'height'} keyboardVerticalOffset={Platform.OS === 'ios' ? 88 : 0}>
         <View style={[styles.content, { paddingHorizontal: horizontalPadding, maxWidth: isTablet ? 1120 : 820 }]}>
           <View style={styles.heading}>

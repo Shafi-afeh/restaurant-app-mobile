@@ -9,7 +9,6 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 
-import { NetworkStatusBar } from '../../components/NetworkStatusBar';
 import { AnimatedButton } from '../../components/Animated/AnimatedButton';
 import { Button } from '../../components/ui/Button';
 import { TextField } from '../../components/ui/TextField';
@@ -201,7 +200,6 @@ export default function ListingDetailScreen() {
 
   return (
     <SafeAreaView style={styles.wrapper} edges={['bottom']}>
-      <NetworkStatusBar />
 
       <ScrollView style={styles.container} contentContainerStyle={[styles.content, { paddingHorizontal: horizontalPadding, maxWidth: isTablet ? 900 : 720, alignSelf: 'center', width: '100%' }]} keyboardShouldPersistTaps="handled">
         <Animated.View entering={FadeInDown.duration(320)}>

@@ -12,7 +12,6 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { CategoryBar, type CategoryName } from '../../components/food/CategoryBar';
 import { FoodCard } from '../../components/food/FoodCard';
 import { ListingSkeleton } from '../../components/Skeleton';
-import { NetworkStatusBar } from '../../components/NetworkStatusBar';
 import { NotificationBell } from '../../components/NotificationBell';
 import { MOCK_LISTINGS } from '../../data/listings';
 import { useLocationTracking } from '../../hooks/useLocationTracking';
@@ -93,7 +92,6 @@ export default function HomeScreen() {
 
   return (
     <SafeAreaView style={styles.safe} edges={['top']}>
-      <NetworkStatusBar />
       <ScrollView
         style={styles.flex}
         contentContainerStyle={[styles.scroll, { paddingHorizontal: horizontalPadding }]}
