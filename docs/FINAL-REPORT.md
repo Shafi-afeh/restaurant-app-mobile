@@ -80,7 +80,7 @@ App label on device: **RescueBite**; adaptive icons replaced.
 - **M1** functions/loops, types + object arrays, inline + `StyleSheet` styles — throughout `src/`.
 - **M2** `useState`/`useEffect`; `push`/`back`/`replace`/`Redirect`; `_layout.tsx` + `(tabs)`/`admin` groups.
 - **M3** external fetch → typed `PlaceInfo` (`services/geocoding.ts`, Nominatim API); custom + prebuilt async fns; `.then()`/`resolve`/`reject`.
-- **M4** AsyncStorage persistence: session, inbox, orders, listing cache, offline queue — survives restarts.
+- **M4** AsyncStorage persistence: session, inbox, orders, listing cache, offline queue — survives restarts. Server-side cloud persistence: the sync server reads/writes a **Supabase Postgres** `listings` table (PostgREST/JSONB, `server/db.js`) with seed-file fallback.
 - **M5** device access: `expo-location` (live GPS), `expo-image-picker` (photo upload), `expo-secure-store`, `expo-file-system`, `expo-device`, `expo-clipboard` → plus `docs/LOGIC-FLOW.pdf` (8 pages).
 - **M6** `expo-notifications`: local push on lock screen, Android channels, **ExponentPushToken** retrieval, scheduled daily alert + 5 s test alert (Profile → Notifications).
 
@@ -94,5 +94,5 @@ App label on device: **RescueBite**; adaptive icons replaced.
 
 ### Known scope notes (honest demo)
 
-- Restaurant confirmation and courier stages are simulated on timers; listing inventory sync is real when `npm run server` is up.
+- Restaurant confirmation and courier stages are simulated on timers; listing inventory sync is real when `npm run server` is up — and persisted to Supabase when `server/.env` is configured (`GET /api/health` reports `db: "supabase"`).
 - Remote push needs the EAS APK (Expo Go can't fetch a push token since SDK 53).

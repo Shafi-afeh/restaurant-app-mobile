@@ -77,7 +77,7 @@ Guests can browse Home and Nearby freely; tapping **Book now** on a listing asks
 - **Media:** expo-image-picker (photo upload → base64 data URI)
 - **Maps & LBS:** react-native-maps (native), OpenStreetMap embed (web), expo-location
 - **Reactive data:** RxJS (`debounceTime`, `distinctUntilChanged`, `switchMap`)
-- **Backend:** Node.js + `ws` sync server (`server/index.js`) — REST + WebSocket broadcast, graceful fallback to local simulation when offline
+- **Backend:** Node.js + `ws` sync server (`server/index.js`) — REST + WebSocket broadcast, persisted to **Supabase Postgres** (JSONB rows via PostgREST; falls back to `server/listings.json` seed when not configured), graceful fallback to local simulation when offline
 - **Security & storage:** expo-secure-store, expo-file-system, AsyncStorage
 - **Animations:** `react-native-reanimated` + custom `PressableScale`
 - **Tooling:** TypeScript, ESLint (eslint-config-expo), Expo CLI
@@ -176,6 +176,8 @@ npm run server        # → http://localhost:8082 (REST + WebSocket)
 Scan the QR code with **Expo Go** compatible with SDK 58, or press `w` for the web build. Sign in with a demo account above — admin lands on the dashboard, customers on the food feed. Grant location permission when prompted so the Nearby tab can sort by distance.
 
 **Real-time sync:** with `npm run server` running, every device on the LAN (emulator, phones, browsers) shares one source of truth — listings published in admin, status changes and removals broadcast to all clients instantly. Android emulator needs `adb reverse tcp:8082` once; physical devices just work (the app resolves the host from the Expo dev-server URI). Without the server, the app silently falls back to the built-in local simulation.
+
+**Cloud persistence (Supabase):** create `server/.env` (see `server/.env.example`) with `SUPABASE_URL` + `SUPABASE_KEY` and run the SQL from `server/db.js`'s header once in the Supabase SQL editor. The server then reads/writes the `listings` table on every mutation — state survives server restarts. Check `GET /api/health` → `db: "supabase"`.
 
 > **Notes:** `react-native-maps` and real GPS behavior are best tested on a physical device; the web build uses an OpenStreetMap embed. Node.js 22 or newer is recommended. Restaurant confirmation and courier delivery stages are simulated on timers for demo purposes.
 

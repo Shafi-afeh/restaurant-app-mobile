@@ -14,22 +14,28 @@
 //   → broadcasts:  LISTING_CREATED | LISTING_UPDATED | LISTING_REMOVED
 //
 // Every connected client (web + emulator + other phones on the LAN) sees
-// the same mutations in real time. State is in-memory, seeded from
-// server/listings.json (generated from src/data/listings.ts).
+// the same mutations in real time. State persists in Supabase Postgres
+// (server/db.js + server/.env); if Supabase is not configured or
+// unreachable it falls back to server/listings.json as the seed.
 
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { WebSocketServer } = require('ws');
+const db = require('./db');
 
 const PORT = Number(process.env.PORT || 8082);
 const SEED = path.join(__dirname, 'listings.json');
 
 let listings = [];
-try {
-  listings = JSON.parse(fs.readFileSync(SEED, 'utf8'));
-} catch (err) {
-  console.error('[server] Could not read listings.json:', err.message);
+
+function readSeed() {
+  try {
+    return JSON.parse(fs.readFileSync(SEED, 'utf8'));
+  } catch (err) {
+    console.error('[server] Could not read listings.json:', err.message);
+    return [];
+  }
 }
 
 const clients = new Set();
@@ -88,7 +94,12 @@ const server = http.createServer(async (req, res) => {
   if (method === 'OPTIONS') return sendJson(res, 204, {});
 
   if (method === 'GET' && pathname === '/api/health') {
-    return sendJson(res, 200, { ok: true, listings: listings.length, clients: clients.size });
+    return sendJson(res, 200, {
+      ok: true,
+      listings: listings.length,
+      clients: clients.size,
+      db: db.enabled ? 'supabase' : 'seed-file',
+    });
   }
 
   if (method === 'GET' && pathname === '/api/listings') {
@@ -102,6 +113,7 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: 'listing.id and listing.title are required' });
       }
       listings = [listing, ...listings.filter((l) => l.id !== listing.id)];
+      if (db.enabled) db.upsert(listing);
       emit('LISTING_CREATED', listing, `New listing: ${listing.title}`);
       return sendJson(res, 201, listing);
     } catch {
@@ -117,6 +129,7 @@ const server = http.createServer(async (req, res) => {
     try {
       const patch = await readBody(req);
       Object.assign(listing, patch);
+      if (db.enabled) db.upsert(listing);
       emit('LISTING_UPDATED', { listingId: id, ...patch, title: listing.title }, `Updated: ${listing.title}`);
       return sendJson(res, 200, listing);
     } catch {
@@ -129,6 +142,7 @@ const server = http.createServer(async (req, res) => {
     const listing = listings.find((l) => l.id === id);
     if (!listing) return sendJson(res, 404, { error: 'Not found' });
     listings = listings.filter((l) => l.id !== id);
+    if (db.enabled) db.remove(id);
     emit('LISTING_REMOVED', { listingId: id, title: listing.title }, `Removed: ${listing.title}`);
     return sendJson(res, 200, { removed: id });
   }
@@ -151,8 +165,28 @@ wss.on('connection', (ws) => {
   ws.on('error', () => clients.delete(ws));
 });
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`[server] FoodRescue sync server → http://localhost:${PORT}`);
-  console.log(`[server] WebSocket → ws://localhost:${PORT}/ws`);
-  console.log(`[server] ${listings.length} listings seeded — devices on this LAN sync in real time`);
+async function initListings() {
+  if (db.enabled) {
+    try {
+      listings = await db.load();
+      console.log(`[server] ${listings.length} listings loaded from Supabase`);
+      if (listings.length === 0) {
+        listings = readSeed();
+        for (const l of listings) db.upsert(l);
+        console.log(`[server] Backfilled ${listings.length} seed listings → Supabase`);
+      }
+      return;
+    } catch (err) {
+      console.warn(`[server] Supabase unreachable (${err.message}) — falling back to seed file`);
+    }
+  }
+  listings = readSeed();
+}
+
+initListings().then(() => {
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`[server] FoodRescue sync server → http://localhost:${PORT}`);
+    console.log(`[server] WebSocket → ws://localhost:${PORT}/ws`);
+    console.log(`[server] ${listings.length} listings (${db.enabled ? 'Supabase Postgres' : 'seed file'}) — devices on this LAN sync in real time`);
+  });
 });
