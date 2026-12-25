@@ -59,8 +59,13 @@ async function serverAuth(path: string, body: object): Promise<{ status: number;
   }
 }
 
-export const useAuthStore = create<AuthState>((set) => {
+// Incremented on every login/logout — lets an in-flight hydrate() tell that
+// its AsyncStorage read is stale and must not overwrite the live session.
+let sessionEpoch = 0;
+
+export const useAuthStore = create<AuthState>((set, get) => {
   const setSession = (user: AuthUser): LoginResult => {
+    sessionEpoch++;
     set({ user });
     AsyncStorage.setItem(SESSION_KEY, JSON.stringify(user)).catch((error) =>
       console.warn('[Auth] Failed to persist session:', error),
@@ -74,16 +79,19 @@ export const useAuthStore = create<AuthState>((set) => {
     isAuthenticating: false,
 
     hydrate: async () => {
+      const epoch = sessionEpoch;
       try {
         const json = await AsyncStorage.getItem(SESSION_KEY);
+        // A login/logout ran while we were reading — do not clobber it.
+        if (epoch !== sessionEpoch || get().user) return;
         if (json) {
-          const user = JSON.parse(json) as AuthUser;
-          set({ user, hydrated: true });
+          set({ user: JSON.parse(json) as AuthUser, hydrated: true });
           return;
         }
       } catch (error) {
         console.warn('[Auth] Failed to restore session:', error);
       }
+      if (epoch !== sessionEpoch || get().hydrated) return;
       set({ hydrated: true });
     },
 
@@ -178,6 +186,7 @@ export const useAuthStore = create<AuthState>((set) => {
     },
 
     logout: async () => {
+      sessionEpoch++;
       set({ user: null });
       try {
         await AsyncStorage.removeItem(SESSION_KEY);

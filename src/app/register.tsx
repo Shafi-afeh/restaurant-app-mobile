@@ -72,7 +72,7 @@ export default function RegisterScreen() {
                 accessibilityLabel="Go back"
                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                 style={styles.backButton}
-                onPress={() => router.back()}
+                onPress={() => (router.canGoBack() ? router.back() : router.replace('/login'))}
               >
                 <Ionicons name="chevron-back" size={20} color={colors.labelSecondary} />
               </Pressable>
@@ -162,7 +162,7 @@ export default function RegisterScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Go to sign in"
                 hitSlop={8}
-                onPress={() => router.back()}
+                onPress={() => (router.canGoBack() ? router.back() : router.replace('/login'))}
               >
                 <Text style={styles.signInLink}>Sign in</Text>
               </Pressable>

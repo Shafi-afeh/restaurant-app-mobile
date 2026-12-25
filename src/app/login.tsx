@@ -30,7 +30,17 @@ import { colors, radius, type as typography } from '../theme/tokens';
 export default function LoginScreen() {
   const { isTablet, horizontalPadding } = useResponsiveLayout();
   // `next` — where to return after sign-in (e.g. /listing/l3 to finish an order).
-  const { next } = useLocalSearchParams<{ next?: string }>();
+  const { next } = useLocalSearchParams<{ next?: string | string[] }>();
+  // Safely decode `next` — params can arrive as arrays or malformed input.
+  const nextPath = (() => {
+    try {
+      const raw = Array.isArray(next) ? next[0] : next;
+      const decoded = raw ? decodeURIComponent(String(raw)) : null;
+      return decoded?.startsWith('/') ? decoded : null;
+    } catch {
+      return null;
+    }
+  })();
   const user = useAuthStore((s) => s.user);
   const hydrated = useAuthStore((s) => s.hydrated);
   const isAuthenticating = useAuthStore((s) => s.isAuthenticating);
@@ -44,9 +54,11 @@ export default function LoginScreen() {
   // Admin always lands on the dashboard — `next` is only for customers
   // returning to whatever they were doing as a guest.
   const destination = (role: 'admin' | 'customer') =>
-    role === 'admin' ? '/admin' : next ? decodeURIComponent(next) : '/';
+    role === 'admin' ? '/admin' : nextPath ?? '/';
 
-  // Already signed in → go straight to the destination.
+  // Already signed in → go straight to the destination. This effect is the
+  // single owner of post-login navigation (a second router.replace in
+  // handleSignIn raced with this one and intermittently dropped on web).
   useEffect(() => {
     if (!hydrated || !user) return;
     router.replace(destination(user.role));
@@ -70,11 +82,8 @@ export default function LoginScreen() {
       return;
     }
     const result = await login(email, password);
-    if (!result.ok) {
-      setError(result.error);
-      return;
-    }
-    router.replace(destination(result.user.role));
+    if (!result.ok) setError(result.error);
+    // On success the effect above navigates once the user lands in the store.
   };
 
   return (
@@ -163,7 +172,7 @@ export default function LoginScreen() {
                 accessibilityRole="button"
                 accessibilityLabel="Create an account"
                 hitSlop={8}
-                onPress={() => router.push(`/register${next ? `?next=${encodeURIComponent(String(next))}` : ''}`)}
+                onPress={() => router.push(`/register${nextPath ? `?next=${encodeURIComponent(nextPath)}` : ''}`)}
               >
                 <Text style={styles.signUpLink}>Create an account</Text>
               </Pressable>

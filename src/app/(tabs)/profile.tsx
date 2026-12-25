@@ -104,6 +104,15 @@ export default function ProfileScreen() {
           <InfoRow icon="leaf-outline" label="Mission" value="SDG 12 — Zero waste" />
         </Card>
 
+        {isAdmin && (
+          <Button
+            label="Admin Dashboard"
+            icon="speedometer-outline"
+            variant="secondary"
+            onPress={() => router.replace('/admin')}
+            style={styles.signOut}
+          />
+        )}
         <Button
           label="Sign Out"
           icon="log-out-outline"
