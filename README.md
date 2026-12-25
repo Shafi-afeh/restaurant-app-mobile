@@ -37,6 +37,7 @@ Every day, food businesses discard large amounts of edible surplus food at closi
 | Feature | Status |
 |---|---|
 | Role-based auth (admin / customer) with persisted sessions | ✅ Implemented |
+| Real sign-up — `/register` → Supabase `users` table via sync server (scrypt), local fallback offline | ✅ Implemented |
 | Customer tab bar — Home, Nearby, Orders, Profile | ✅ Implemented |
 | Food-delivery style feed with real photos, categories & carousels | ✅ Implemented |
 | Auto-GPS "Nearby" tab — permission request + Haversine-sorted closest food | ✅ Implemented |
@@ -91,6 +92,7 @@ src/
 │   ├── (tabs)/             # Customer tabs: Home · Nearby · Orders · Profile
 │   ├── admin/              # Admin tabs: Dashboard · Listings · Activity · new-listing
 │   ├── login.tsx           # Sign-in with tappable demo accounts + ?next= deep-link return
+│   ├── register.tsx        # Sign-up → Supabase users table via server (local fallback)
 │   ├── listing/[id].tsx    # Detail + Book → address → confirmation → courier order
 │   ├── notifications.tsx   # Notification center (unread badges, mark-read, clear)
 │   └── search.tsx          # RxJS-powered search & multi-criteria filter
