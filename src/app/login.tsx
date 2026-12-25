@@ -41,8 +41,10 @@ export default function LoginScreen() {
   const [error, setError] = useState<string | null>(null);
   const [filledAccountId, setFilledAccountId] = useState<string | null>(null);
 
+  // Admin always lands on the dashboard — `next` is only for customers
+  // returning to whatever they were doing as a guest.
   const destination = (role: 'admin' | 'customer') =>
-    next ? decodeURIComponent(next) : role === 'admin' ? '/admin' : '/';
+    role === 'admin' ? '/admin' : next ? decodeURIComponent(next) : '/';
 
   // Already signed in → go straight to the destination.
   useEffect(() => {
