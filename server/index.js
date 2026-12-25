@@ -20,6 +20,7 @@
 
 const http = require('http');
 const fs = require('fs');
+const crypto = require('crypto');
 const path = require('path');
 const { WebSocketServer } = require('ws');
 const db = require('./db');
@@ -68,6 +69,18 @@ function sendJson(res, status, body) {
   res.end(data);
 }
 
+function hashPassword(password, salt) {
+  salt = salt || crypto.randomBytes(16).toString('hex');
+  return `${salt}:${crypto.scryptSync(password, salt, 32).toString('hex')}`;
+}
+
+function verifyPassword(password, stored) {
+  const [salt, hash] = (stored || '').split(':');
+  if (!salt || !hash) return false;
+  const candidate = crypto.scryptSync(password, salt, 32);
+  return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), candidate);
+}
+
 function readBody(req) {
   return new Promise((resolve, reject) => {
     let body = '';
@@ -104,6 +117,55 @@ const server = http.createServer(async (req, res) => {
 
   if (method === 'GET' && pathname === '/api/listings') {
     return sendJson(res, 200, listings);
+  }
+
+  // --- Auth — accounts persist in Supabase `users` (scrypt-hashed passwords) ---
+  if (method === 'POST' && pathname === '/api/auth/register') {
+    if (!db.enabled) return sendJson(res, 503, { error: 'Auth needs Supabase — configure server/.env' });
+    try {
+      const { name, email, password } = await readBody(req);
+      if (!name?.trim() || !email?.trim() || !password) {
+        return sendJson(res, 400, { error: 'name, email and password are required' });
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        return sendJson(res, 400, { error: 'Invalid email address' });
+      }
+      if (password.length < 4) return sendJson(res, 400, { error: 'Password must be at least 4 characters' });
+      if (await db.findUserByEmail(email)) {
+        return sendJson(res, 409, { error: 'This email is already registered — sign in instead' });
+      }
+      const user = {
+        id: `u_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`,
+        email: email.trim().toLowerCase(),
+        name: name.trim(),
+        password_hash: hashPassword(password),
+        role: 'customer',
+        title: 'Community Member',
+      };
+      await db.insertUser(user);
+      const { password_hash, ...safeUser } = user;
+      emit('USER_REGISTERED', { userId: user.id, name: user.name }, `${user.name} joined`);
+      return sendJson(res, 201, safeUser);
+    } catch (err) {
+      console.error('[auth] register failed:', err.message);
+      return sendJson(res, 503, { error: 'Auth database unavailable — run the users-table SQL (see server/db.js)' });
+    }
+  }
+
+  if (method === 'POST' && pathname === '/api/auth/login') {
+    if (!db.enabled) return sendJson(res, 503, { error: 'Auth needs Supabase — configure server/.env' });
+    try {
+      const { email, password } = await readBody(req);
+      const row = await db.findUserByEmail(email || '');
+      if (!row || !verifyPassword(password || '', row.password_hash)) {
+        return sendJson(res, 401, { error: 'Wrong email or password' });
+      }
+      const { password_hash, ...safeUser } = row;
+      return sendJson(res, 200, safeUser);
+    } catch (err) {
+      console.error('[auth] login failed:', err.message);
+      return sendJson(res, 503, { error: 'Auth database unavailable — run the users-table SQL (see server/db.js)' });
+    }
   }
 
   if (method === 'POST' && pathname === '/api/listings') {

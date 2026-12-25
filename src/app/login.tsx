@@ -154,6 +154,19 @@ export default function LoginScreen() {
               </Card>
             </Animated.View>
 
+            {/* Create account */}
+            <Animated.View entering={FadeInUp.delay(200).duration(450)} style={styles.signUpRow}>
+              <Text style={styles.signUpText}>New to RescueBite?</Text>
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Create an account"
+                hitSlop={8}
+                onPress={() => router.push(`/register${next ? `?next=${encodeURIComponent(String(next))}` : ''}`)}
+              >
+                <Text style={styles.signUpLink}>Create an account</Text>
+              </Pressable>
+            </Animated.View>
+
             {/* Demo accounts — tap to autofill */}
             <Animated.View entering={FadeInUp.delay(240).duration(450)} style={styles.demoSection}>
               <View style={styles.demoHeader}>
@@ -246,6 +259,9 @@ const styles = StyleSheet.create({
   },
   errorText: { flex: 1, fontSize: 12.5, fontWeight: '600', color: colors.red },
   signInButton: { marginTop: 16 },
+  signUpRow: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 6, marginTop: 20 },
+  signUpText: { fontSize: 14, color: colors.labelSecondary },
+  signUpLink: { fontSize: 14, fontWeight: '700', color: colors.accent },
   demoSection: { marginTop: 28 },
   demoHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10, paddingHorizontal: 4 },
   demoTitle: { ...typography.footnote, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.6, color: colors.labelTertiary },
