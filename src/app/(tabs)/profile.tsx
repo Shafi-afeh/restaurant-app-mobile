@@ -39,7 +39,7 @@ export default function ProfileScreen() {
           <View style={styles.guestIcon}>
             <Ionicons name="person-outline" size={30} color={colors.accent} />
           </View>
-          <Text style={styles.guestTitle}>Sign in to FoodRescue</Text>
+          <Text style={styles.guestTitle}>Sign in to RescueBite</Text>
           <Text style={styles.guestText}>Reserve surplus food, track your orders and get alerts.</Text>
           <Button
             label="Sign in"

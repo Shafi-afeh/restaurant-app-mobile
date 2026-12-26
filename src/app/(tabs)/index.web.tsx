@@ -60,10 +60,8 @@ export default function WebHomeScreen() {
       {/* Top bar */}
       <View style={styles.topBar}>
         <View style={styles.brandRow}>
-          <View style={styles.brandMark}>
-            <Ionicons name="leaf" size={16} color="#FFFFFF" />
-          </View>
-          <Text style={styles.brandName}>FoodRescue</Text>
+          <Image source={require('../../assets/logo.png')} style={styles.brandLogo} />
+          <Text style={styles.brandName}>RescueBite</Text>
         </View>
 
         <Pressable
@@ -208,6 +206,7 @@ const styles = StyleSheet.create({
     borderBottomColor: colors.separator,
   },
   brandRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  brandLogo: { width: 28, height: 28, borderRadius: 7 },
   brandMark: {
     width: 30,
     height: 30,

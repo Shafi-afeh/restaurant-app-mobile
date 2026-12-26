@@ -3,6 +3,7 @@
 
 import React, { useState } from 'react';
 import {
+  Image,
   KeyboardAvoidingView,
   Platform,
   Pressable,
@@ -80,10 +81,8 @@ export default function RegisterScreen() {
 
             {/* Brand */}
             <Animated.View entering={FadeInDown.duration(450)} style={styles.brandRow}>
-              <View style={styles.brandMark}>
-                <Ionicons name="leaf" size={26} color="#FFFFFF" />
-              </View>
-              <Text style={styles.brandName}>FoodRescue</Text>
+              <Image source={require('../../assets/logo.png')} style={styles.brandLogo} />
+              <Text style={styles.brandName}>RescueBite</Text>
             </Animated.View>
 
             <Animated.View entering={FadeInDown.delay(80).duration(450)}>
@@ -194,14 +193,7 @@ const styles = StyleSheet.create({
   column: { width: '100%', maxWidth: 460, alignSelf: 'center' },
   columnTablet: { maxWidth: 500 },
   brandRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, marginBottom: 34 },
-  brandMark: {
-    width: 46,
-    height: 46,
-    borderRadius: radius.md,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  brandLogo: { width: 46, height: 46, borderRadius: radius.md },
   brandName: { fontSize: 21, fontWeight: '800', letterSpacing: -0.4, color: colors.label },
   title: { ...typography.largeTitle, textAlign: 'center' },
   subtitle: { ...typography.body, color: colors.labelSecondary, textAlign: 'center', marginTop: 8, marginBottom: 26 },

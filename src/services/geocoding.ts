@@ -54,7 +54,7 @@ export function reverseGeocode(loc: LatLng): Promise<PlaceInfo> {
     fetch(url, {
       headers: {
         Accept: 'application/json',
-        'User-Agent': 'FoodRescueApp/1.0 (student project)',
+        'User-Agent': 'RescueBite/1.0 (student project)',
       },
     })
       .then((res) => {

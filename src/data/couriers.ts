@@ -1,4 +1,4 @@
-// Mock courier pool — FoodRescue volunteer couriers with masked KTP IDs.
+// Mock courier pool — RescueBite volunteer couriers with masked KTP IDs.
 
 import type { Courier } from '../types';
 
