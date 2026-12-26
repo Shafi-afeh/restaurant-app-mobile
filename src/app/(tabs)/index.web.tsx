@@ -60,7 +60,7 @@ export default function WebHomeScreen() {
       {/* Top bar */}
       <View style={styles.topBar}>
         <View style={styles.brandRow}>
-          <Image source={require('../../assets/logo.png')} style={styles.brandLogo} />
+          <Image source={require('../../../assets/logo.png')} style={styles.brandLogo} />
           <Text style={styles.brandName}>RescueBite</Text>
         </View>
 
