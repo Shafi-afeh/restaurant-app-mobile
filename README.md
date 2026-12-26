@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="RescueBite" width="160" />
+</p>
+
 # RescueBite — Zero-Waste Food Redistribution Network
 
 **Mobile Programming — Major Project (Tugas Besar), Meetings 9–15**
